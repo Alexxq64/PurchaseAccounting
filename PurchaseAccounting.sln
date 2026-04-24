@@ -1,0 +1,25 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 17
+VisualStudioVersion = 17.14.37111.16 d17.14
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "PurchaseAccounting", "PurchaseAccounting\PurchaseAccounting.csproj", "{5C3B59C8-9869-40DB-86D2-F114287D6E63}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{5C3B59C8-9869-40DB-86D2-F114287D6E63}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{5C3B59C8-9869-40DB-86D2-F114287D6E63}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{5C3B59C8-9869-40DB-86D2-F114287D6E63}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{5C3B59C8-9869-40DB-86D2-F114287D6E63}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(ExtensibilityGlobals) = postSolution
+		SolutionGuid = {9898FF9A-24F6-4643-A013-119682F32DC1}
+	EndGlobalSection
+EndGlobal

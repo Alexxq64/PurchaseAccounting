@@ -1,0 +1,17 @@
+# Visual Studio
+.vs/
+bin/
+obj/
+*.user
+*.suo
+
+# База данных
+*.db
+*.db-shm
+*.db-wal
+
+# Логи
+*.log
+
+# Настройки
+*.json

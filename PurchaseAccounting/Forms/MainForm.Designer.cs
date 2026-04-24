@@ -1,0 +1,141 @@
+﻿using System.Windows.Forms;
+
+namespace PurchaseAccounting.Forms
+{
+    partial class MainForm
+    {
+        private System.ComponentModel.IContainer components = null;
+        private DataGridView dgvPurchases;
+        private Button btnAdd;
+        private Button btnEdit;
+        private Button btnDelete;
+        private Button btnReport;
+        private Button btnAdmin;
+        private Button btnExit;
+        private Panel pnlTop;
+        private Panel pnlBottom;
+
+        protected override void Dispose(bool disposing)
+        {
+            if (disposing && (components != null))
+            {
+                components.Dispose();
+            }
+            base.Dispose(disposing);
+        }
+
+        private void InitializeComponent()
+        {
+            this.dgvPurchases = new DataGridView();
+            this.btnAdd = new Button();
+            this.btnEdit = new Button();
+            this.btnDelete = new Button();
+            this.btnReport = new Button();
+            this.btnAdmin = new Button();
+            this.btnExit = new Button();
+            this.pnlTop = new Panel();
+            this.pnlBottom = new Panel();
+            ((System.ComponentModel.ISupportInitialize)(this.dgvPurchases)).BeginInit();
+            this.pnlTop.SuspendLayout();
+            this.pnlBottom.SuspendLayout();
+            this.SuspendLayout();
+
+            // dgvPurchases
+            this.dgvPurchases.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.AutoSize;
+            this.dgvPurchases.Dock = DockStyle.Fill;
+            this.dgvPurchases.Location = new System.Drawing.Point(0, 0);
+            this.dgvPurchases.Name = "dgvPurchases";
+            this.dgvPurchases.RowHeadersWidth = 51;
+            this.dgvPurchases.Size = new System.Drawing.Size(1100, 450);
+            this.dgvPurchases.TabIndex = 0;
+            this.dgvPurchases.SelectionMode = DataGridViewSelectionMode.FullRowSelect;
+            this.dgvPurchases.MultiSelect = false;
+            this.dgvPurchases.ReadOnly = true;
+            this.dgvPurchases.AllowUserToAddRows = false;
+
+            // btnAdd
+            this.btnAdd.Location = new System.Drawing.Point(10, 10);
+            this.btnAdd.Name = "btnAdd";
+            this.btnAdd.Size = new System.Drawing.Size(120, 40);
+            this.btnAdd.TabIndex = 0;
+            this.btnAdd.Text = "Добавить";
+            this.btnAdd.UseVisualStyleBackColor = true;
+            this.btnAdd.Click += new System.EventHandler(this.btnAdd_Click);
+
+            // btnEdit
+            this.btnEdit.Location = new System.Drawing.Point(140, 10);
+            this.btnEdit.Name = "btnEdit";
+            this.btnEdit.Size = new System.Drawing.Size(120, 40);
+            this.btnEdit.TabIndex = 1;
+            this.btnEdit.Text = "Редактировать";
+            this.btnEdit.UseVisualStyleBackColor = true;
+            this.btnEdit.Click += new System.EventHandler(this.btnEdit_Click);
+
+            // btnDelete
+            this.btnDelete.Location = new System.Drawing.Point(270, 10);
+            this.btnDelete.Name = "btnDelete";
+            this.btnDelete.Size = new System.Drawing.Size(120, 40);
+            this.btnDelete.TabIndex = 2;
+            this.btnDelete.Text = "Удалить";
+            this.btnDelete.UseVisualStyleBackColor = true;
+            this.btnDelete.Click += new System.EventHandler(this.btnDelete_Click);
+
+            // btnReport
+            this.btnReport.Location = new System.Drawing.Point(400, 10);
+            this.btnReport.Name = "btnReport";
+            this.btnReport.Size = new System.Drawing.Size(120, 40);
+            this.btnReport.TabIndex = 3;
+            this.btnReport.Text = "Отчет";
+            this.btnReport.UseVisualStyleBackColor = true;
+            this.btnReport.Click += new System.EventHandler(this.btnReport_Click);
+
+            // btnAdmin
+            this.btnAdmin.Location = new System.Drawing.Point(530, 10);
+            this.btnAdmin.Name = "btnAdmin";
+            this.btnAdmin.Size = new System.Drawing.Size(120, 40);
+            this.btnAdmin.TabIndex = 4;
+            this.btnAdmin.Text = "Админ-панель";
+            this.btnAdmin.UseVisualStyleBackColor = true;
+            this.btnAdmin.Click += new System.EventHandler(this.btnAdmin_Click);
+
+            // btnExit
+            this.btnExit.Location = new System.Drawing.Point(900, 10);
+            this.btnExit.Name = "btnExit";
+            this.btnExit.Size = new System.Drawing.Size(100, 40);
+            this.btnExit.TabIndex = 5;
+            this.btnExit.Text = "Выход";
+            this.btnExit.UseVisualStyleBackColor = true;
+            this.btnExit.Click += new System.EventHandler(this.btnExit_Click);
+
+            // pnlTop
+            this.pnlTop.Controls.Add(this.btnAdd);
+            this.pnlTop.Controls.Add(this.btnEdit);
+            this.pnlTop.Controls.Add(this.btnDelete);
+            this.pnlTop.Controls.Add(this.btnReport);
+            this.pnlTop.Controls.Add(this.btnAdmin);
+            this.pnlTop.Controls.Add(this.btnExit);
+            this.pnlTop.Dock = DockStyle.Top;
+            this.pnlTop.Height = 60;
+            this.pnlTop.TabIndex = 1;
+
+            // pnlBottom
+            this.pnlBottom.Controls.Add(this.dgvPurchases);
+            this.pnlBottom.Dock = DockStyle.Fill;
+            this.pnlBottom.TabIndex = 2;
+
+            // MainForm
+            this.AutoScaleDimensions = new System.Drawing.SizeF(8F, 20F);
+            this.AutoScaleMode = AutoScaleMode.Font;
+            this.ClientSize = new System.Drawing.Size(1100, 550);
+            this.Controls.Add(this.pnlBottom);
+            this.Controls.Add(this.pnlTop);
+            this.Name = "MainForm";
+            this.StartPosition = FormStartPosition.CenterScreen;
+            this.Text = "Учет закупок";
+            ((System.ComponentModel.ISupportInitialize)(this.dgvPurchases)).EndInit();
+            this.pnlTop.ResumeLayout(false);
+            this.pnlBottom.ResumeLayout(false);
+            this.ResumeLayout(false);
+        }
+    }
+}
