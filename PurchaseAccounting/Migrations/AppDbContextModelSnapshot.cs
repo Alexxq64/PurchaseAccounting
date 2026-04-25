@@ -107,11 +107,9 @@ namespace PurchaseAccounting.Migrations
                     b.Property<int>("ResponsibleId")
                         .HasColumnType("INTEGER");
 
-                    b.Property<byte[]>("RowVersion")
+                    b.Property<int>("RowVersion")
                         .IsConcurrencyToken()
-                        .IsRequired()
-                        .ValueGeneratedOnAddOrUpdate()
-                        .HasColumnType("BLOB");
+                        .HasColumnType("INTEGER");
 
                     b.Property<int>("StatusId")
                         .HasColumnType("INTEGER");

@@ -27,6 +27,11 @@ namespace PurchaseAccounting.Data
                 .HasIndex(p => p.PurchaseNumber)
                 .IsUnique();
 
+            // Настройка RowVersion для оптимистической блокировки
+            modelBuilder.Entity<Purchase>()
+                .Property(p => p.RowVersion)
+                .IsConcurrencyToken();
+
             // Настройка внешних ключей с защитой от каскадного удаления
             modelBuilder.Entity<Purchase>()
                 .HasOne(p => p.Supplier)

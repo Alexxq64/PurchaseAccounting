@@ -38,8 +38,7 @@ namespace PurchaseAccounting.Models
         public string? Note { get; set; }
 
         // Для оптимистической блокировки
-        [Timestamp]
-        public byte[] RowVersion { get; set; } = Array.Empty<byte>();
+        public int RowVersion { get; set; } = 1;
 
         // Дата проведения (при смене статуса на "Принята")
         public DateTime? ApprovedDate { get; set; }

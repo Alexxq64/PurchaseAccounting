@@ -10,11 +10,14 @@ namespace PurchaseAccounting
         {
             ApplicationConfiguration.Initialize();
 
-            var loginForm = new LoginForm();
+            var authService = new AuthService();
+            var purchaseService = new PurchaseService();
+
+            var loginForm = new LoginForm(authService);
+
             if (loginForm.ShowDialog() == DialogResult.OK)
             {
-                var authService = new AuthService();
-                Application.Run(new MainForm(authService));
+                Application.Run(new MainForm(authService, purchaseService));
             }
         }
     }

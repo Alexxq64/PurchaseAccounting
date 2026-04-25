@@ -8,10 +8,19 @@ namespace PurchaseAccounting.Forms
     {
         private readonly IAuthService _authService;
 
-        public LoginForm()
+        public LoginForm(IAuthService authService)
         {
             InitializeComponent();
-            _authService = new AuthService();
+            _authService = authService;
+            this.Load += LoginForm_Load;
+        }
+
+        private void LoginForm_Load(object sender, EventArgs e)
+        {
+            //txtUsername.Text = "user";
+            //txtUsername.Text = "admin";
+            //txtPassword.Text = "admin123";
+            //btnLogin_Click(sender, e);
         }
 
         private void btnLogin_Click(object sender, EventArgs e)

@@ -7,15 +7,26 @@ namespace PurchaseAccounting.Forms
     public partial class MainForm : Form
     {
         private readonly IAuthService _authService;
+        private readonly IPurchaseService _purchaseService;
 
-        public MainForm(IAuthService authService)
+        public MainForm(IAuthService authService, IPurchaseService purchaseService)
         {
             InitializeComponent();
+            ConfigureDataGridView();
             _authService = authService;
+            _purchaseService = purchaseService;
 
-            // Установка заголовка формы с именем пользователя
             var user = _authService.GetCurrentUser();
             this.Text = $"Учет закупок - {user?.FullName} ({user?.Role})";
+
+            LoadData();
+        }
+
+        private void LoadData()
+        {
+            var purchases = _purchaseService.GetAllViewModels();
+            dgvPurchases.DataSource = null;
+            dgvPurchases.DataSource = purchases;
         }
 
         private void btnExit_Click(object sender, EventArgs e)
@@ -26,17 +37,62 @@ namespace PurchaseAccounting.Forms
 
         private void btnAdd_Click(object sender, EventArgs e)
         {
-            MessageBox.Show("Добавление закупки (будет реализовано)", "Информация", MessageBoxButtons.OK, MessageBoxIcon.Information);
+            var referenceService = new ReferenceService();
+            var purchaseService = _purchaseService;
+            using (var form = new PurchaseForm(purchaseService, referenceService, _authService))
+            {
+                var result = form.ShowDialog();
+                if (result == DialogResult.OK || result == DialogResult.Retry)
+                {
+                    LoadData();
+                }
+            }
         }
 
         private void btnEdit_Click(object sender, EventArgs e)
         {
-            MessageBox.Show("Редактирование закупки (будет реализовано)", "Информация", MessageBoxButtons.OK, MessageBoxIcon.Information);
+            if (dgvPurchases.CurrentRow == null)
+            {
+                MessageBox.Show("Выберите закупку для редактирования", "Ошибка", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                return;
+            }
+
+            var id = (int)dgvPurchases.CurrentRow.Cells["Id"].Value;
+            var referenceService = new ReferenceService();
+            var purchaseService = _purchaseService;
+            using (var form = new PurchaseForm(purchaseService, referenceService, _authService, id))
+            {
+                var result = form.ShowDialog();
+                if (result == DialogResult.OK || result == DialogResult.Retry)
+                {
+                    LoadData();
+                }
+            }
         }
 
         private void btnDelete_Click(object sender, EventArgs e)
         {
-            MessageBox.Show("Удаление закупки (будет реализовано)", "Информация", MessageBoxButtons.OK, MessageBoxIcon.Information);
+            if (dgvPurchases.CurrentRow == null)
+            {
+                MessageBox.Show("Выберите закупку для удаления", "Ошибка", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                return;
+            }
+
+            var id = (int)dgvPurchases.CurrentRow.Cells["Id"].Value;
+            var result = MessageBox.Show("Удалить выбранную закупку?", "Подтверждение", MessageBoxButtons.YesNo, MessageBoxIcon.Question);
+
+            if (result == DialogResult.Yes)
+            {
+                try
+                {
+                    _purchaseService.Delete(id);
+                    LoadData();
+                }
+                catch (Exception ex)
+                {
+                    MessageBox.Show(ex.Message, "Ошибка", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                }
+            }
         }
 
         private void btnReport_Click(object sender, EventArgs e)

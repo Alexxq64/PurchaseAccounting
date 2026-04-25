@@ -10,5 +10,6 @@ namespace PurchaseAccounting.Services
         void Add(Purchase purchase);
         void Update(Purchase purchase);
         void Delete(int id);
+        List<PurchaseViewModel> GetAllViewModels();
     }
 }

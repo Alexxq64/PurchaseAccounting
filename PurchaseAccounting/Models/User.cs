@@ -19,9 +19,18 @@ namespace PurchaseAccounting.Models
         [MaxLength(200)]
         public string FullName { get; set; } = string.Empty;
 
+        private string _role = "User";
+
         [Required]
         [MaxLength(20)]
-        public string Role { get; set; } = "User"; // Admin или User
+        public string Role
+        {
+            get => _role;
+            set
+            {
+                _role = value ?? "User";
+            }
+        }
 
         public bool IsActive { get; set; } = true;
     }

@@ -137,5 +137,23 @@ namespace PurchaseAccounting.Forms
             this.pnlBottom.ResumeLayout(false);
             this.ResumeLayout(false);
         }
+
+        private void ConfigureDataGridView()
+        {
+            dgvPurchases.AutoGenerateColumns = false;
+            dgvPurchases.Columns.Clear();
+
+            dgvPurchases.Columns.Add(new DataGridViewTextBoxColumn { Name = "Id", HeaderText = "ID", DataPropertyName = "Id", Visible = false });
+            dgvPurchases.Columns.Add(new DataGridViewTextBoxColumn { Name = "PurchaseNumber", HeaderText = "Номер", DataPropertyName = "PurchaseNumber", Width = 120 });
+            dgvPurchases.Columns.Add(new DataGridViewTextBoxColumn { Name = "Date", HeaderText = "Дата", DataPropertyName = "Date", Width = 100 });
+            dgvPurchases.Columns.Add(new DataGridViewTextBoxColumn { Name = "Supplier", HeaderText = "Поставщик", DataPropertyName = "SupplierName", Width = 150 });
+            dgvPurchases.Columns.Add(new DataGridViewTextBoxColumn { Name = "Product", HeaderText = "Товар", DataPropertyName = "ProductName", Width = 150 });
+            dgvPurchases.Columns.Add(new DataGridViewTextBoxColumn { Name = "Quantity", HeaderText = "Кол-во", DataPropertyName = "Quantity", Width = 80 });
+            dgvPurchases.Columns.Add(new DataGridViewTextBoxColumn { Name = "Price", HeaderText = "Цена", DataPropertyName = "Price", Width = 80 });
+            dgvPurchases.Columns.Add(new DataGridViewTextBoxColumn { Name = "Sum", HeaderText = "Сумма", DataPropertyName = "Sum", Width = 100 });
+            dgvPurchases.Columns.Add(new DataGridViewTextBoxColumn { Name = "Status", HeaderText = "Статус", DataPropertyName = "StatusName", Width = 100 });
+            dgvPurchases.Columns.Add(new DataGridViewTextBoxColumn { Name = "Responsible", HeaderText = "Ответственный", DataPropertyName = "ResponsibleName", Width = 120 });
+            dgvPurchases.Columns.Add(new DataGridViewTextBoxColumn { Name = "Note", HeaderText = "Примечание", DataPropertyName = "Note", Width = 150 });
+        }
     }
 }

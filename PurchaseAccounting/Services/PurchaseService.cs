@@ -30,6 +30,7 @@ namespace PurchaseAccounting.Services
         public Purchase? GetById(int id)
         {
             return _context.Purchases
+                .AsNoTracking()
                 .Include(p => p.Supplier)
                 .Include(p => p.Product)
                 .Include(p => p.Status)
@@ -39,24 +40,25 @@ namespace PurchaseAccounting.Services
 
         public void Add(Purchase purchase)
         {
-            purchase.Sum = purchase.Quantity * purchase.Price;
-            _context.Purchases.Add(purchase);
-            _context.SaveChanges();
+            try
+            {
+                purchase.Sum = purchase.Quantity * purchase.Price;
+                _context.Purchases.Add(purchase);
+                _context.SaveChanges();
+            }
+            catch (DbUpdateException ex)
+            {
+                var inner = ex.InnerException?.Message;
+                throw new Exception($"Ошибка сохранения: {inner}", ex);
+            }
         }
 
         public void Update(Purchase purchase)
         {
-            purchase.Sum = purchase.Quantity * purchase.Price;
+            _context.Attach(purchase);
             _context.Entry(purchase).State = EntityState.Modified;
 
-            try
-            {
-                _context.SaveChanges();
-            }
-            catch (DbUpdateConcurrencyException)
-            {
-                throw new Exception("Запись была изменена другим пользователем. Обновите данные и повторите попытку.");
-            }
+            _context.SaveChanges();
         }
 
         public void Delete(int id)
@@ -68,5 +70,31 @@ namespace PurchaseAccounting.Services
                 _context.SaveChanges();
             }
         }
+
+        public List<PurchaseViewModel> GetAllViewModels()
+        {
+            return _context.Purchases
+                .Include(p => p.Supplier)
+                .Include(p => p.Product)
+                .Include(p => p.Status)
+                .Include(p => p.Responsible)
+                .OrderByDescending(p => p.Date)
+                .Select(p => new PurchaseViewModel
+                {
+                    Id = p.Id,
+                    PurchaseNumber = p.PurchaseNumber,
+                    Date = p.Date,
+                    SupplierName = p.Supplier.Name,
+                    ProductName = p.Product.Name,
+                    Quantity = p.Quantity,
+                    Price = p.Price,
+                    Sum = p.Sum,
+                    StatusName = p.Status.Name,
+                    ResponsibleName = p.Responsible.FullName,
+                    Note = p.Note ?? ""
+                })
+                .ToList();
+        }
+
     }
 }
