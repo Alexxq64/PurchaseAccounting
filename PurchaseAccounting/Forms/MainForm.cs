@@ -1,5 +1,9 @@
 using System;
+using System.Collections.Generic;
+using System.ComponentModel;
+using System.Linq;
 using System.Windows.Forms;
+using PurchaseAccounting.Models;
 using PurchaseAccounting.Services;
 
 namespace PurchaseAccounting.Forms
@@ -27,12 +31,40 @@ namespace PurchaseAccounting.Forms
             var purchases = _purchaseService.GetAllViewModels();
             dgvPurchases.DataSource = null;
             dgvPurchases.DataSource = purchases;
+            dgvPurchases.Tag = null;
         }
 
-        private void btnExit_Click(object sender, EventArgs e)
+        private void dgvPurchases_ColumnHeaderMouseClick(object sender, DataGridViewCellMouseEventArgs e)
         {
-            _authService.Logout();
-            Application.Restart();
+            var column = dgvPurchases.Columns[e.ColumnIndex];
+            var data = (List<PurchaseViewModel>)dgvPurchases.DataSource;
+
+            if (data == null) return;
+
+            // Определяем направление сортировки
+            var direction = ListSortDirection.Ascending;
+            if (dgvPurchases.Tag?.ToString() == column.Name)
+            {
+                direction = ListSortDirection.Descending;
+            }
+
+            // Сортируем данные
+            var sorted = new List<PurchaseViewModel>(data);
+            var property = typeof(PurchaseViewModel).GetProperty(column.DataPropertyName);
+
+            if (property != null)
+            {
+                if (direction == ListSortDirection.Ascending)
+                    sorted = sorted.OrderBy(p => property.GetValue(p, null)).ToList();
+                else
+                    sorted = sorted.OrderByDescending(p => property.GetValue(p, null)).ToList();
+            }
+
+            dgvPurchases.DataSource = null;
+            dgvPurchases.DataSource = sorted;
+
+            // Запоминаем направление
+            dgvPurchases.Tag = column.Name;
         }
 
         private void btnAdd_Click(object sender, EventArgs e)
@@ -97,7 +129,9 @@ namespace PurchaseAccounting.Forms
 
         private void btnReport_Click(object sender, EventArgs e)
         {
-            MessageBox.Show("Формирование отчета (будет реализовано)", "Информация", MessageBoxButtons.OK, MessageBoxIcon.Information);
+            var reportService = new ReportService();
+            var reportForm = new ReportForm(reportService);
+            reportForm.ShowDialog();
         }
 
         private void btnAdmin_Click(object sender, EventArgs e)
@@ -113,6 +147,13 @@ namespace PurchaseAccounting.Forms
             var purchaseService = _purchaseService;
             var adminForm = new AdminForm(referenceService, purchaseService);
             adminForm.ShowDialog();
+            LoadData();
+        }
+
+        private void btnExit_Click(object sender, EventArgs e)
+        {
+            _authService.Logout();
+            Application.Restart();
         }
     }
 }

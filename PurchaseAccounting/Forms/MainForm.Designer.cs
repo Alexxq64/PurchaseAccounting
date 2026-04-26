@@ -41,6 +41,7 @@ namespace PurchaseAccounting.Forms
             this.SuspendLayout();
 
             // dgvPurchases
+            this.dgvPurchases.AllowUserToOrderColumns = true;
             this.dgvPurchases.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.AutoSize;
             this.dgvPurchases.Dock = DockStyle.Fill;
             this.dgvPurchases.Location = new System.Drawing.Point(0, 0);
@@ -52,6 +53,7 @@ namespace PurchaseAccounting.Forms
             this.dgvPurchases.MultiSelect = false;
             this.dgvPurchases.ReadOnly = true;
             this.dgvPurchases.AllowUserToAddRows = false;
+            this.dgvPurchases.ColumnHeaderMouseClick += new System.Windows.Forms.DataGridViewCellMouseEventHandler(this.dgvPurchases_ColumnHeaderMouseClick);
 
             // btnAdd
             this.btnAdd.Location = new System.Drawing.Point(10, 10);

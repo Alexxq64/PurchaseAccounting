@@ -1,3 +1,6 @@
+using System;
+using System.Windows.Forms;
+using OfficeOpenXml;
 using PurchaseAccounting.Forms;
 using PurchaseAccounting.Services;
 
@@ -8,12 +11,14 @@ namespace PurchaseAccounting
         [STAThread]
         static void Main()
         {
+            ExcelPackage.License.SetNonCommercialPersonal("Student");
+
             ApplicationConfiguration.Initialize();
 
             var authService = new AuthService();
             var purchaseService = new PurchaseService();
 
-            var loginForm = new LoginForm(authService);
+            using var loginForm = new LoginForm(authService);
 
             if (loginForm.ShowDialog() == DialogResult.OK)
             {
