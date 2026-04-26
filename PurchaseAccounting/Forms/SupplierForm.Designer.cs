@@ -2,7 +2,7 @@
 
 namespace PurchaseAccounting.Forms
 {
-    partial class SupplierAddForm
+    partial class SupplierForm
     {
         private System.ComponentModel.IContainer components = null;
         private TextBox txtName;

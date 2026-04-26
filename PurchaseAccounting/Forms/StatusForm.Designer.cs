@@ -2,7 +2,7 @@
 
 namespace PurchaseAccounting.Forms
 {
-    partial class StatusAddForm
+    partial class StatusForm
     {
         private System.ComponentModel.IContainer components = null;
         private TextBox txtName;
@@ -49,7 +49,7 @@ namespace PurchaseAccounting.Forms
             this.btnCancel.TabIndex = 2;
             this.btnCancel.Click += new System.EventHandler(this.btnCancel_Click);
 
-            // StatusAddForm
+            // StatusForm
             this.AutoScaleDimensions = new System.Drawing.SizeF(8F, 20F);
             this.AutoScaleMode = AutoScaleMode.Font;
             this.ClientSize = new System.Drawing.Size(420, 140);
@@ -60,9 +60,9 @@ namespace PurchaseAccounting.Forms
             this.FormBorderStyle = FormBorderStyle.FixedDialog;
             this.MaximizeBox = false;
             this.MinimizeBox = false;
-            this.Name = "StatusAddForm";
+            this.Name = "StatusForm";
             this.StartPosition = FormStartPosition.CenterParent;
-            this.Text = "Добавление статуса";
+            this.Text = "Статус";
             this.ResumeLayout(false);
             this.PerformLayout();
         }

@@ -102,7 +102,17 @@ namespace PurchaseAccounting.Forms
 
         private void btnAdmin_Click(object sender, EventArgs e)
         {
-            MessageBox.Show("Администрирование (будет реализовано)", "Информация", MessageBoxButtons.OK, MessageBoxIcon.Information);
+            var user = _authService.GetCurrentUser();
+            if (user?.Role != "Admin")
+            {
+                MessageBox.Show("Доступ запрещён. Требуются права администратора.", "Ошибка", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                return;
+            }
+
+            var referenceService = new ReferenceService();
+            var purchaseService = _purchaseService;
+            var adminForm = new AdminForm(referenceService, purchaseService);
+            adminForm.ShowDialog();
         }
     }
 }

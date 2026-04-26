@@ -1,17 +1,41 @@
 ﻿using System;
 using System.Windows.Forms;
+using PurchaseAccounting.Models;
 using PurchaseAccounting.Services;
 
 namespace PurchaseAccounting.Forms
 {
-    public partial class StatusAddForm : Form
+    public partial class StatusForm : Form
     {
         private readonly IReferenceService _referenceService;
+        private readonly int? _statusId;
+        private Status _status;
 
-        public StatusAddForm(IReferenceService referenceService)
+        public StatusForm(IReferenceService referenceService, int? statusId = null)
         {
             InitializeComponent();
             _referenceService = referenceService;
+            _statusId = statusId;
+
+            if (statusId.HasValue)
+            {
+                this.Text = "Редактирование статуса";
+                LoadData();
+            }
+            else
+            {
+                this.Text = "Добавление статуса";
+                _status = new Status();
+            }
+        }
+
+        private void LoadData()
+        {
+            _status = _referenceService.GetStatusById(_statusId.Value);
+            if (_status != null)
+            {
+                txtName.Text = _status.Name;
+            }
         }
 
         private void btnSave_Click(object sender, EventArgs e)
@@ -23,9 +47,15 @@ namespace PurchaseAccounting.Forms
                 return;
             }
 
+            _status.Name = name;
+
             try
             {
-                _referenceService.AddStatus(name);
+                if (_statusId.HasValue)
+                    _referenceService.UpdateStatus(_status);
+                else
+                    _referenceService.AddStatus(_status);
+
                 DialogResult = DialogResult.OK;
                 Close();
             }

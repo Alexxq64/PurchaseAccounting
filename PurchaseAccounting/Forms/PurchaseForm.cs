@@ -198,7 +198,7 @@ namespace PurchaseAccounting.Forms
 
         private void btnAddSupplier_Click(object sender, EventArgs e)
         {
-            using (var form = new SupplierAddForm(_referenceService))
+            using (var form = new SupplierForm(_referenceService))
             {
                 if (form.ShowDialog() == DialogResult.OK)
                     LoadComboBoxes();
@@ -207,7 +207,7 @@ namespace PurchaseAccounting.Forms
 
         private void btnAddProduct_Click(object sender, EventArgs e)
         {
-            using (var form = new ProductAddForm(_referenceService))
+            using (var form = new ProductForm(_referenceService))
             {
                 if (form.ShowDialog() == DialogResult.OK)
                     LoadComboBoxes();
@@ -216,7 +216,7 @@ namespace PurchaseAccounting.Forms
 
         private void btnAddStatus_Click(object sender, EventArgs e)
         {
-            using (var form = new StatusAddForm(_referenceService))
+            using (var form = new StatusForm(_referenceService))
             {
                 if (form.ShowDialog() == DialogResult.OK)
                     LoadComboBoxes();
@@ -225,7 +225,7 @@ namespace PurchaseAccounting.Forms
 
         private void btnAddResponsible_Click(object sender, EventArgs e)
         {
-            using (var form = new EmployeeAddForm(_referenceService))
+            using (var form = new EmployeeForm(_referenceService))
             {
                 if (form.ShowDialog() == DialogResult.OK)
                     LoadComboBoxes();

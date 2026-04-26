@@ -1,18 +1,41 @@
-﻿using System.Collections.Generic;
-using PurchaseAccounting.Models;
+﻿using PurchaseAccounting.Models;
 
-namespace PurchaseAccounting.Services
+public interface IReferenceService
 {
-    public interface IReferenceService
-    {
-        List<Supplier> GetSuppliers();
-        List<Product> GetProducts();
-        List<Status> GetStatuses();
-        List<Employee> GetEmployees();
-        void AddSupplier(string name, string inn, string contactPerson, string phone);
-        List<string> GetUnits();
-        void AddProduct(string name, string unit);
-        void AddEmployee(string fullName, string position);
-        void AddStatus(string name);
-    }
+    // Suppliers
+    List<Supplier> GetSuppliers();
+    Supplier GetSupplierById(int id);
+    void AddSupplier(Supplier supplier);
+    void UpdateSupplier(Supplier supplier);
+    void DeleteSupplier(int id);
+
+    // Products
+    List<Product> GetProducts();
+    Product GetProductById(int id);
+    void AddProduct(Product product);
+    void UpdateProduct(Product product);
+    void DeleteProduct(int id);
+    List<string> GetUnits();
+
+    // Employees
+    List<Employee> GetEmployees();
+    Employee GetEmployeeById(int id);
+    void AddEmployee(Employee employee);
+    void UpdateEmployee(Employee employee);
+    void DeleteEmployee(int id);
+
+    // Statuses
+    List<Status> GetStatuses();
+    Status GetStatusById(int id);
+    void AddStatus(Status status);
+    void UpdateStatus(Status status);
+    void DeleteStatus(int id);
+
+    // Users
+    List<User> GetUsers();
+    User GetUserById(int id);
+    User GetCurrentUser();
+    void AddUser(User user);
+    void UpdateUser(User user);
+    void DeleteUser(int id);
 }

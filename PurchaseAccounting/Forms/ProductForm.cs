@@ -1,24 +1,49 @@
 ﻿using System;
 using System.Windows.Forms;
+using PurchaseAccounting.Models;
 using PurchaseAccounting.Services;
 
 namespace PurchaseAccounting.Forms
 {
-    public partial class ProductAddForm : Form
+    public partial class ProductForm : Form
     {
         private readonly IReferenceService _referenceService;
+        private readonly int? _productId;
+        private Product _product;
 
-        public ProductAddForm(IReferenceService referenceService)
+        public ProductForm(IReferenceService referenceService, int? productId = null)
         {
             InitializeComponent();
             _referenceService = referenceService;
+            _productId = productId;
+
             LoadUnits();
+
+            if (productId.HasValue)
+            {
+                this.Text = "Редактирование товара";
+                LoadData();
+            }
+            else
+            {
+                this.Text = "Добавление товара";
+                _product = new Product();
+            }
         }
 
         private void LoadUnits()
         {
-            var units = _referenceService.GetUnits();
-            cboUnit.DataSource = units;
+            cboUnit.DataSource = _referenceService.GetUnits();
+        }
+
+        private void LoadData()
+        {
+            _product = _referenceService.GetProductById(_productId.Value);
+            if (_product != null)
+            {
+                txtName.Text = _product.Name;
+                cboUnit.SelectedItem = _product.Unit;
+            }
         }
 
         private void btnSave_Click(object sender, EventArgs e)
@@ -37,9 +62,16 @@ namespace PurchaseAccounting.Forms
                 return;
             }
 
+            _product.Name = name;
+            _product.Unit = unit;
+
             try
             {
-                _referenceService.AddProduct(name, unit);
+                if (_productId.HasValue)
+                    _referenceService.UpdateProduct(_product);
+                else
+                    _referenceService.AddProduct(_product);
+
                 DialogResult = DialogResult.OK;
                 Close();
             }

@@ -2,7 +2,7 @@
 
 namespace PurchaseAccounting.Forms
 {
-    partial class EmployeeAddForm
+    partial class EmployeeForm
     {
         private System.ComponentModel.IContainer components = null;
         private TextBox txtFullName;
@@ -63,7 +63,7 @@ namespace PurchaseAccounting.Forms
             this.btnCancel.TabIndex = 3;
             this.btnCancel.Click += new System.EventHandler(this.btnCancel_Click);
 
-            // EmployeeAddForm
+            // EmployeeForm
             this.AutoScaleDimensions = new System.Drawing.SizeF(8F, 20F);
             this.AutoScaleMode = AutoScaleMode.Font;
             this.ClientSize = new System.Drawing.Size(420, 170);
@@ -76,9 +76,9 @@ namespace PurchaseAccounting.Forms
             this.FormBorderStyle = FormBorderStyle.FixedDialog;
             this.MaximizeBox = false;
             this.MinimizeBox = false;
-            this.Name = "EmployeeAddForm";
+            this.Name = "EmployeeForm";
             this.StartPosition = FormStartPosition.CenterParent;
-            this.Text = "Добавление сотрудника";
+            this.Text = "Сотрудник";
             this.ResumeLayout(false);
             this.PerformLayout();
         }
