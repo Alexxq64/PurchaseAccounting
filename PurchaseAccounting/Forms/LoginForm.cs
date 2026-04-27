@@ -18,9 +18,9 @@ namespace PurchaseAccounting.Forms
         private void LoginForm_Load(object sender, EventArgs e)
         {
             //txtUsername.Text = "user";
-            txtUsername.Text = "admin";
-            txtPassword.Text = "admin123";
-            btnLogin_Click(sender, e);
+            //txtUsername.Text = "admin";
+            //txtPassword.Text = "admin123";
+            //btnLogin_Click(sender, e);
         }
 
         private void btnLogin_Click(object sender, EventArgs e)

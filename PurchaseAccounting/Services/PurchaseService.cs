@@ -1,24 +1,21 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using Microsoft.EntityFrameworkCore;
+﻿using Microsoft.EntityFrameworkCore;
 using PurchaseAccounting.Data;
 using PurchaseAccounting.Models;
+using System;
+using System.Collections.Generic;
+using System.Diagnostics;
+using System.Linq;
 
 namespace PurchaseAccounting.Services
 {
     public class PurchaseService : IPurchaseService
     {
-        private readonly AppDbContext _context;
-
-        public PurchaseService()
-        {
-            _context = new AppDbContext();
-        }
+        // Удалено поле _context и конструктор - больше не нужны
 
         public List<Purchase> GetAll()
         {
-            return _context.Purchases
+            using var context = new AppDbContext();
+            return context.Purchases
                 .Include(p => p.Supplier)
                 .Include(p => p.Product)
                 .Include(p => p.Status)
@@ -29,22 +26,27 @@ namespace PurchaseAccounting.Services
 
         public Purchase? GetById(int id)
         {
-            return _context.Purchases
+            using var context = new AppDbContext();
+            var purchase = context.Purchases
                 .AsNoTracking()
                 .Include(p => p.Supplier)
                 .Include(p => p.Product)
                 .Include(p => p.Status)
                 .Include(p => p.Responsible)
                 .FirstOrDefault(p => p.Id == id);
+
+            Debug.WriteLine($"[GetById] Id={id}, Загружен RowVersion={purchase?.RowVersion}");
+            return purchase;
         }
 
         public void Add(Purchase purchase)
         {
+            using var context = new AppDbContext();
             try
             {
                 purchase.Sum = purchase.Quantity * purchase.Price;
-                _context.Purchases.Add(purchase);
-                _context.SaveChanges();
+                context.Purchases.Add(purchase);
+                context.SaveChanges();
             }
             catch (DbUpdateException ex)
             {
@@ -55,25 +57,60 @@ namespace PurchaseAccounting.Services
 
         public void Update(Purchase purchase)
         {
-            _context.Attach(purchase);
-            _context.Entry(purchase).State = EntityState.Modified;
+            Debug.WriteLine($"[Update START] Передан Purchase.Id={purchase.Id}, Purchase.RowVersion={purchase.RowVersion}");
 
-            _context.SaveChanges();
+            using var context = new AppDbContext();
+            var existing = context.Purchases.Find(purchase.Id);
+            if (existing == null)
+            {
+                Debug.WriteLine($"[Update] existing == null, выход");
+                return;
+            }
+
+            Debug.WriteLine($"[Update] Existing из БД: Id={existing.Id}, RowVersion={existing.RowVersion}");
+
+            if (existing.RowVersion != purchase.RowVersion)
+            {
+                Debug.WriteLine($"[Update КОНФЛИКТ] existing.RowVersion={existing.RowVersion} != purchase.RowVersion={purchase.RowVersion}");
+                throw new Exception("Запись была изменена другим пользователем.");
+            }
+
+            Debug.WriteLine($"[Update] Проверка пройдена, обновляем поля");
+
+            existing.PurchaseNumber = purchase.PurchaseNumber;
+            existing.Date = purchase.Date;
+            existing.SupplierId = purchase.SupplierId;
+            existing.ProductId = purchase.ProductId;
+            existing.Quantity = purchase.Quantity;
+            existing.Price = purchase.Price;
+            existing.Sum = purchase.Quantity * purchase.Price;
+            existing.StatusId = purchase.StatusId;
+            existing.ResponsibleId = purchase.ResponsibleId;
+            existing.Note = purchase.Note;
+
+            existing.RowVersion++;
+            Debug.WriteLine($"[Update] После инкремента existing.RowVersion={existing.RowVersion}");
+
+            context.SaveChanges();
+            Debug.WriteLine($"[Update] SaveChanges выполнен успешно");
         }
 
         public void Delete(int id)
         {
-            var purchase = _context.Purchases.Find(id);
+            using var context = new AppDbContext();
+            var purchase = context.Purchases.Find(id);
             if (purchase != null)
             {
-                _context.Purchases.Remove(purchase);
-                _context.SaveChanges();
+                context.Purchases.Remove(purchase);
+                context.SaveChanges();
             }
         }
 
         public List<PurchaseViewModel> GetAllViewModels()
         {
-            return _context.Purchases
+            using var context = new AppDbContext();
+            return context.Purchases
+                .AsNoTracking()
                 .Include(p => p.Supplier)
                 .Include(p => p.Product)
                 .Include(p => p.Status)
@@ -95,6 +132,5 @@ namespace PurchaseAccounting.Services
                 })
                 .ToList();
         }
-
     }
 }

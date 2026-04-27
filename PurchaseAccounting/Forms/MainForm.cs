@@ -1,10 +1,11 @@
+using PurchaseAccounting.Models;
+using PurchaseAccounting.Services;
 using System;
 using System.Collections.Generic;
 using System.ComponentModel;
+using System.Diagnostics;
 using System.Linq;
 using System.Windows.Forms;
-using PurchaseAccounting.Models;
-using PurchaseAccounting.Services;
 
 namespace PurchaseAccounting.Forms
 {
@@ -28,11 +29,16 @@ namespace PurchaseAccounting.Forms
 
         private void LoadData()
         {
+
             var purchases = _purchaseService.GetAllViewModels();
+
             dgvPurchases.DataSource = null;
-            dgvPurchases.DataSource = purchases;
+            dgvPurchases.DataSource = purchases.ToList();
+
             dgvPurchases.Tag = null;
+            dgvPurchases.Refresh();
         }
+
 
         private void dgvPurchases_ColumnHeaderMouseClick(object sender, DataGridViewCellMouseEventArgs e)
         {
@@ -90,6 +96,7 @@ namespace PurchaseAccounting.Forms
             }
 
             var id = (int)dgvPurchases.CurrentRow.Cells["Id"].Value;
+            Debug.WriteLine($"[MainForm] Выбрана закупка Id={id}");
             var referenceService = new ReferenceService();
             var purchaseService = _purchaseService;
             using (var form = new PurchaseForm(purchaseService, referenceService, _authService, id))
