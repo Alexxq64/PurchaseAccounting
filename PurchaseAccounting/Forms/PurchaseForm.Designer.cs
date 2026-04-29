@@ -231,7 +231,7 @@ namespace PurchaseAccounting.Forms
             // PurchaseForm
             this.AutoScaleDimensions = new System.Drawing.SizeF(8F, 20F);
             this.AutoScaleMode = AutoScaleMode.Font;
-            this.ClientSize = new System.Drawing.Size(500, 440);
+            this.ClientSize = new System.Drawing.Size(550, 440);
             this.Controls.Add(this.btnCancel);
             this.Controls.Add(this.btnSave);
             this.Controls.Add(this.lblNote);

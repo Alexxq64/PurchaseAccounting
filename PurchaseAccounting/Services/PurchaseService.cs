@@ -10,8 +10,6 @@ namespace PurchaseAccounting.Services
 {
     public class PurchaseService : IPurchaseService
     {
-        // Удалено поле _context и конструктор - больше не нужны
-
         public List<Purchase> GetAll()
         {
             using var context = new AppDbContext();

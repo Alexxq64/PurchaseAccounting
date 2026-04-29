@@ -38,7 +38,7 @@ namespace PurchaseAccounting.Forms
             this.SuspendLayout();
 
             // lblName
-            this.lblName.Text = "Наименование:";
+            this.lblName.Text = "Название:";
             this.lblName.Location = new System.Drawing.Point(20, 20);
             this.lblName.Size = new System.Drawing.Size(100, 23);
 
@@ -58,7 +58,7 @@ namespace PurchaseAccounting.Forms
             this.txtINN.TabIndex = 1;
 
             // lblContactPerson
-            this.lblContactPerson.Text = "Контактное лицо:";
+            this.lblContactPerson.Text = "Контакт:";
             this.lblContactPerson.Location = new System.Drawing.Point(20, 90);
             this.lblContactPerson.Size = new System.Drawing.Size(100, 23);
 
