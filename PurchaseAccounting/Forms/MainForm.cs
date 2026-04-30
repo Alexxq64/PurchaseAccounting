@@ -157,6 +157,11 @@ namespace PurchaseAccounting.Forms
             LoadData();
         }
 
+        private void btnRefresh_Click(object sender, EventArgs e)
+        {
+            LoadData();
+        }
+
         private void btnExit_Click(object sender, EventArgs e)
         {
             _authService.Logout();

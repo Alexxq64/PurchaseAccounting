@@ -11,6 +11,7 @@ namespace PurchaseAccounting.Forms
         private Button btnDelete;
         private Button btnReport;
         private Button btnAdmin;
+        private Button btnRefresh;
         private Button btnExit;
         private Panel pnlTop;
         private Panel pnlBottom;
@@ -32,6 +33,7 @@ namespace PurchaseAccounting.Forms
             this.btnDelete = new Button();
             this.btnReport = new Button();
             this.btnAdmin = new Button();
+            this.btnRefresh = new Button();
             this.btnExit = new Button();
             this.pnlTop = new Panel();
             this.pnlBottom = new Panel();
@@ -100,6 +102,15 @@ namespace PurchaseAccounting.Forms
             this.btnAdmin.UseVisualStyleBackColor = true;
             this.btnAdmin.Click += new System.EventHandler(this.btnAdmin_Click);
 
+            // btnRefresh
+            this.btnRefresh.Location = new System.Drawing.Point(660, 10);
+            this.btnRefresh.Name = "btnRefresh";
+            this.btnRefresh.Size = new System.Drawing.Size(120, 40);
+            this.btnRefresh.TabIndex = 6;
+            this.btnRefresh.Text = "Обновить";
+            this.btnRefresh.UseVisualStyleBackColor = true;
+            this.btnRefresh.Click += new System.EventHandler(this.btnRefresh_Click);
+
             // btnExit
             this.btnExit.Location = new System.Drawing.Point(900, 10);
             this.btnExit.Name = "btnExit";
@@ -116,6 +127,7 @@ namespace PurchaseAccounting.Forms
             this.pnlTop.Controls.Add(this.btnReport);
             this.pnlTop.Controls.Add(this.btnAdmin);
             this.pnlTop.Controls.Add(this.btnExit);
+            this.pnlTop.Controls.Add(this.btnRefresh);
             this.pnlTop.Dock = DockStyle.Top;
             this.pnlTop.Height = 60;
             this.pnlTop.TabIndex = 1;
